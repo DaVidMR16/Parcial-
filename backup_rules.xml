@@ -1,0 +1,60 @@
+package com.example.parcial;
+
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class DetalleActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_detalle);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+
+        TextView tvOp = findViewById(R.id.tvDetalleOperacion);
+        TextView tvA = findViewById(R.id.tvDetalleA);
+        TextView tvB = findViewById(R.id.tvDetalleB);
+        TextView tvRes = findViewById(R.id.tvDetalleResultado);
+        ImageView ivIcono = findViewById(R.id.ivDetalleIcono);
+        Button btnRegresar = findViewById(R.id.btnRegresar);
+
+
+        Bundle datos = getIntent().getExtras();
+        if (datos != null) {
+            String op = datos.getString("OPERACION");
+            double a = datos.getDouble("VAL_A");
+            double b = datos.getDouble("VAL_B");
+            double res = datos.getDouble("RESULTADO");
+
+            tvOp.setText("Operación: " + op);
+            tvA.setText("Valor A: " + a);
+            tvB.setText("Valor B: " + b);
+            tvRes.setText("Resultado: " + res);
+
+            // Asignar icono según la operación [cite: 35]
+            if (op.equals("POTENCIA")) ivIcono.setImageResource(R.drawable.ic_potencia);
+            else if (op.equals("MODULO")) ivIcono.setImageResource(R.drawable.ic_porcentaje);
+            else if (op.equals("MAXIMO")) ivIcono.setImageResource(R.drawable.ic_maximo);
+        }
+
+
+        btnRegresar.setOnClickListener(v -> finish());
+    }
+}
+
